@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sarah & James — Wedding Invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ─── TOKENS ─────────────────────────────────────────────── */
+      :root {
+        --white: #fdfaf5;
+        --cream: #f5efe6;
+        --beige: #ede3d3;
+        --gold: #b8973a;
+        --gold-light: #d4af5a;
+        --gold-pale: #f0e0a8;
+        --brown: #5c4a2a;
+        --text: #3d2e1a;
+        --text-muted: #8a7660;
+        --serif: "Cormorant Garamond", Georgia, serif;
+        --sans: "Jost", system-ui, sans-serif;
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* ─── RESET ──────────────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+      body {
+        background: var(--white);
+        color: var(--text);
+        font-family: var(--sans);
+        font-weight: 300;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* ─── SCROLL REVEAL ──────────────────────────────────────── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(32px);
+        transition:
+          opacity 0.85s var(--ease-out),
+          transform 0.85s var(--ease-out);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-delay-1 {
+        transition-delay: 0.1s;
+      }
+      .reveal-delay-2 {
+        transition-delay: 0.22s;
+      }
+      .reveal-delay-3 {
+        transition-delay: 0.34s;
+      }
+      .reveal-delay-4 {
+        transition-delay: 0.46s;
+      }
+
+      /* ─── SECTION UTILITY ────────────────────────────────────── */
+      section {
+        padding: 96px 24px;
+      }
+      .section-label {
+        font-family: var(--sans);
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 16px;
+      }
+      .section-title {
+        font-family: var(--serif);
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        font-weight: 300;
+        color: var(--text);
+        line-height: 1.15;
+        margin-bottom: 24px;
+      }
+      .section-title em {
+        font-style: italic;
+        color: var(--gold);
+      }
+      .divider {
+        width: 60px;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        margin: 0 auto 48px;
+      }
+      .center {
+        text-align: center;
+      }
+
+      /* ─── GOLD ORNAMENT ──────────────────────────────────────── */
+      .ornament {
+        display: block;
+        font-family: var(--serif);
+        font-size: 1.4rem;
+        color: var(--gold);
+        letter-spacing: 0.15em;
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+
+      /* ══════════════════════════════════════════════════════════
+       1. HERO
+    ══════════════════════════════════════════════════════════ */
+      #hero {
+        position: relative;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0 24px;
+        overflow: hidden;
+        text-align: center;
+      }
+
+      /* layered gradient background — no image dependency */
+      #hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 80% 60% at 20% 80%,
+            rgba(184, 151, 58, 0.12) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 60% 50% at 80% 20%,
+            rgba(184, 151, 58, 0.08) 0%,
+            transparent 55%
+          ),
+          linear-gradient(160deg, #f9f4ed 0%, #ede3d3 50%, #e8dcc8 100%);
+        z-index: 0;
+      }
+
+      /* large decorative circle */
+      #hero::after {
+        content: "";
+        position: absolute;
+        width: min(700px, 130vw);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 1px solid rgba(184, 151, 58, 0.18);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 0;
+        animation: spin-slow 40s linear infinite;
+      }
+
+      @keyframes spin-slow {
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 720px;
+      }
+
+      .hero-script {
+        font-family: var(--serif);
+        font-size: clamp(1rem, 3vw, 1.25rem);
+        font-weight: 300;
+        font-style: italic;
+        color: var(--gold);
+        letter-spacing: 0.15em;
+        margin-bottom: 20px;
+        animation: fadeUp 1.2s var(--ease-out) 0.2s both;
+      }
+
+      .hero-names {
+        font-family: var(--serif);
+        font-size: clamp(3.5rem, 12vw, 8rem);
+        font-weight: 300;
+        line-height: 0.95;
+        color: var(--text);
+        letter-spacing: -0.01em;
+        animation: fadeUp 1.2s var(--ease-out) 0.45s both;
+      }
+      .hero-names span {
+        display: block;
+      }
+      .hero-names .ampersand {
+        font-style: italic;
+        font-size: 0.75em;
+        color: var(--gold);
+        line-height: 1;
+      }
+
+      .hero-date {
+        margin-top: 28px;
+        font-size: 11px;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        animation: fadeUp 1.2s var(--ease-out) 0.65s both;
+      }
+
+      .hero-line {
+        width: 1px;
+        height: 60px;
+        background: linear-gradient(to bottom, var(--gold), transparent);
+        margin: 20px auto 0;
+        animation: fadeUp 1.2s var(--ease-out) 0.85s both;
+      }
+
+      .hero-photo-strip {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 180px;
+        display: flex;
+        gap: 4px;
+        z-index: 0;
+        mask-image: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.35) 0%,
+          transparent 100%
+        );
+        -webkit-mask-image: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.35) 0%,
+          transparent 100%
+        );
+        overflow: hidden;
+      }
+      .hero-photo-strip div {
+        flex: 1;
+        background: var(--beige);
+        overflow: hidden;
+      }
+      /* placeholder colours for strip */
+      .hero-photo-strip div:nth-child(1) {
+        background: #ddd3c0;
+      }
+      .hero-photo-strip div:nth-child(2) {
+        background: #e5d9c6;
+      }
+      .hero-photo-strip div:nth-child(3) {
+        background: #d8cbb5;
+      }
+      .hero-photo-strip div:nth-child(4) {
+        background: #e0d4bf;
+      }
+      .hero-photo-strip div:nth-child(5) {
+        background: #cdc0a9;
+      }
+
+      .scroll-hint {
+        position: absolute;
+        bottom: 200px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-muted);
+        font-size: 9px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        animation: fadeUp 1.2s var(--ease-out) 1.2s both;
+      }
+      .scroll-hint::after {
+        content: "";
+        display: block;
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(to bottom, var(--gold-light), transparent);
+        animation: bounce 2s ease-in-out infinite;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        50% {
+          transform: translateY(8px);
+          opacity: 0.5;
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ══════════════════════════════════════════════════════════
+       2. COUNTDOWN
+    ══════════════════════════════════════════════════════════ */
+      #countdown {
+        background: linear-gradient(135deg, #2a1f0e 0%, #3d2e1a 100%);
+        color: var(--white);
+        padding: 88px 24px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      #countdown::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 50% 80% at 10% 50%,
+            rgba(184, 151, 58, 0.15) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 50% 80% at 90% 50%,
+            rgba(184, 151, 58, 0.08) 0%,
+            transparent 60%
+          );
+      }
+      #countdown .section-label {
+        color: var(--gold-light);
+      }
+      #countdown .section-title {
+        color: var(--white);
+      }
+      .wedding-date-display {
+        font-family: var(--serif);
+        font-size: clamp(1.1rem, 3vw, 1.5rem);
+        font-weight: 300;
+        font-style: italic;
+        color: var(--gold-light);
+        margin-bottom: 56px;
+        letter-spacing: 0.05em;
+      }
+      .countdown-grid {
+        display: flex;
+        justify-content: center;
+        gap: clamp(16px, 4vw, 48px);
+        flex-wrap: wrap;
+        position: relative;
+      }
+      .count-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 72px;
+      }
+      .count-number {
+        font-family: var(--serif);
+        font-size: clamp(3rem, 8vw, 5.5rem);
+        font-weight: 300;
+        line-height: 1;
+        color: var(--white);
+        position: relative;
+      }
+      .count-number::after {
+        content: "";
+        position: absolute;
+        bottom: -6px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 32px;
+        height: 1px;
+        background: var(--gold);
+      }
+      .count-label {
+        font-size: 9px;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: var(--gold-light);
+        margin-top: 20px;
+        font-weight: 400;
+      }
+      .count-sep {
+        font-family: var(--serif);
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        color: var(--gold);
+        opacity: 0.4;
+        padding-top: 8px;
+        align-self: flex-start;
+      }
+
+      /* ══════════════════════════════════════════════════════════
+       3. VENUE
+    ══════════════════════════════════════════════════════════ */
+      #venue {
+        background: var(--cream);
+        text-align: center;
+      }
+      .venue-card {
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      .venue-name {
+        font-family: var(--serif);
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        font-weight: 400;
+        font-style: italic;
+        color: var(--gold);
+        margin-bottom: 12px;
+      }
+      .venue-address {
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 40px;
+        line-height: 1.9;
+      }
+      .map-frame {
+        width: 100%;
+        height: 320px;
+        border-radius: 4px;
+        overflow: hidden;
+        border: 1px solid rgba(184, 151, 58, 0.2);
+        box-shadow: 0 8px 48px rgba(60, 40, 10, 0.08);
+        margin-bottom: 32px;
+      }
+      .map-frame iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .venue-details {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        margin-top: 40px;
+      }
+      .venue-detail {
+        text-align: center;
+      }
+      .venue-detail-label {
+        font-size: 9px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 6px;
+      }
+      .venue-detail-value {
+        font-family: var(--serif);
+        font-size: 1.1rem;
+        color: var(--text);
+      }
+
+      /* ══════════════════════════════════════════════════════════
+       4. SCHEDULE
+    ══════════════════════════════════════════════════════════ */
+      #schedule {
+        background: var(--white);
+        text-align: center;
+      }
+      .timeline {
+        max-width: 520px;
+        margin: 0 auto;
+        position: relative;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          var(--gold),
+          var(--gold),
+          transparent
+        );
+        transform: translateX(-50%);
+      }
+      .timeline-item {
+        display: flex;
+        gap: 32px;
+        align-items: flex-start;
+        margin-bottom: 40px;
+        position: relative;
+      }
+      .timeline-item:nth-child(odd) {
+        flex-direction: row-reverse;
+        text-align: right;
+      }
+      .timeline-item:nth-child(even) {
+        text-align: left;
+      }
+      .timeline-dot {
+        position: absolute;
+        left: 50%;
+        top: 8px;
+        transform: translateX(-50%);
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--gold);
+        border: 2px solid var(--white);
+        box-shadow: 0 0 0 3px rgba(184, 151, 58, 0.25);
+        flex-shrink: 0;
+      }
+      .timeline-content {
+        flex: 1;
+        padding-top: 2px;
+      }
+      .timeline-time {
+        font-size: 10px;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 4px;
+      }
+      .timeline-event {
+        font-family: var(--serif);
+        font-size: 1.25rem;
+        font-weight: 400;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .timeline-desc {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      /* ══════════════════════════════════════════════════════════
+       5. GALLERY
+    ══════════════════════════════════════════════════════════ */
+      #gallery {
+        background: var(--beige);
+        text-align: center;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 200px;
+        gap: 8px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .gallery-item {
+        border-radius: 12px;
+        overflow: hidden;
+        position: relative;
+        background: var(--cream);
+        box-shadow: 0 20px 50px rgba(60, 40, 10, 0.12);
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .gallery-item::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(60, 40, 10, 0);
+        transition: background 0.4s ease;
+      }
+      .gallery-item:hover::after {
+        background: rgba(60, 40, 10, 0.12);
+      }
+
+      /* span some tiles */
+      .gallery-item.wide {
+        grid-column: span 2;
+      }
+      .gallery-item.tall {
+        grid-row: span 2;
+      }
+
+      /* placeholder palettes */
+      .ph-1 {
+        background: linear-gradient(135deg, #ddd3c0, #c9bba6);
+      }
+      .ph-2 {
+        background: linear-gradient(135deg, #cdc0a9, #b8a98f);
+      }
+      .ph-3 {
+        background: linear-gradient(135deg, #e5d9c6, #d4c5ae);
+      }
+      .ph-4 {
+        background: linear-gradient(135deg, #d8cbb5, #c5b49b);
+      }
+      .ph-5 {
+        background: linear-gradient(135deg, #e0d4bf, #cfc0a7);
+      }
+      .ph-6 {
+        background: linear-gradient(135deg, #c8bba3, #b5a488);
+      }
+      .ph-7 {
+        background: linear-gradient(135deg, #e8dcc8, #d6c9b0);
+      }
+
+      .gallery-placeholder-text {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--serif);
+        font-size: 0.85rem;
+        font-style: italic;
+        color: rgba(92, 74, 42, 0.45);
+        letter-spacing: 0.08em;
+      }
+
+      @media (min-width: 600px) {
+        .gallery-grid {
+          grid-template-columns: repeat(3, 1fr);
+          grid-auto-rows: 220px;
+        }
+        .gallery-item.wide {
+          grid-column: span 1;
+        }
+      }
+      @media (min-width: 900px) {
+        .gallery-grid {
+          grid-auto-rows: 260px;
+        }
+      }
+
+      /* ══════════════════════════════════════════════════════════
+       6. RSVP
+    ══════════════════════════════════════════════════════════ */
+      #rsvp {
+        background: linear-gradient(160deg, #3d2e1a 0%, #2a1f0e 100%);
+        color: var(--white);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      #rsvp::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 70% 60% at 50% 100%,
+          rgba(184, 151, 58, 0.12) 0%,
+          transparent 70%
+        );
+      }
+      #rsvp .section-label {
+        color: var(--gold-light);
+      }
+      #rsvp .section-title {
+        color: var(--white);
+      }
+      #rsvp .divider {
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--gold-light),
+          transparent
+        );
+      }
+
+      .rsvp-inner {
+        max-width: 560px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .rsvp-subtitle {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.55);
+        margin-bottom: 48px;
+        letter-spacing: 0.03em;
+      }
+
+      .rsvp-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        text-align: left;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .form-label {
+        font-size: 9px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold-light);
+      }
+      .form-control {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(184, 151, 58, 0.3);
+        border-radius: 2px;
+        padding: 14px 16px;
+        color: var(--white);
+        font-family: var(--sans);
+        font-size: 14px;
+        font-weight: 300;
+        outline: none;
+        transition:
+          border-color 0.3s ease,
+          background 0.3s ease;
+        width: 100%;
+        -webkit-appearance: none;
+      }
+      .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.25);
+      }
+      .form-control:focus {
+        border-color: var(--gold);
+        background: rgba(255, 255, 255, 0.09);
+      }
+      select.form-control {
+        cursor: pointer;
+      }
+      select.form-control option {
+        background: #2a1f0e;
+        color: var(--white);
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .btn-gold {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: linear-gradient(
+          135deg,
+          var(--gold) 0%,
+          var(--gold-light) 100%
+        );
+        color: var(--text);
+        border: none;
+        padding: 16px 40px;
+        font-family: var(--sans);
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        border-radius: 2px;
+        cursor: pointer;
+        transition:
+          filter 0.3s ease,
+          transform 0.2s ease;
+        margin-top: 8px;
+        width: 100%;
+      }
+      .btn-gold:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+      .btn-gold:active {
+        transform: translateY(0);
+      }
+      .btn-gold svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      .rsvp-or {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        color: rgba(255, 255, 255, 0.2);
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        margin: 32px 0;
+      }
+      .rsvp-or::before,
+      .rsvp-or::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: rgba(184, 151, 58, 0.2);
+      }
+
+      .btn-whatsapp {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: transparent;
+        color: var(--white);
+        border: 1px solid rgba(184, 151, 58, 0.4);
+        padding: 15px 40px;
+        font-family: var(--sans);
+        font-size: 10px;
+        font-weight: 400;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        border-radius: 2px;
+        cursor: pointer;
+        transition:
+          border-color 0.3s ease,
+          background 0.3s ease;
+        width: 100%;
+      }
+      .btn-whatsapp:hover {
+        border-color: var(--gold);
+        background: rgba(184, 151, 58, 0.08);
+      }
+      .btn-whatsapp svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        color: #25d366;
+      }
+
+      .form-success {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 48px 0;
+      }
+      .form-success.show {
+        display: flex;
+      }
+      .success-icon {
+        width: 56px;
+        height: 56px;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .success-icon svg {
+        width: 24px;
+        height: 24px;
+        color: var(--gold);
+      }
+      .form-success p {
+        font-family: var(--serif);
+        font-size: 1.5rem;
+        font-style: italic;
+        color: var(--white);
+      }
+      .form-success small {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 12px;
+      }
+
+      /* ══════════════════════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════════════════════ */
+      footer {
+        background: #1a1208;
+        color: rgba(255, 255, 255, 0.25);
+        text-align: center;
+        padding: 40px 24px;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+      }
+      footer .footer-names {
+        font-family: var(--serif);
+        font-size: 1.4rem;
+        font-style: italic;
+        color: var(--gold);
+        margin-bottom: 12px;
+        opacity: 0.8;
+      }
+
+      /* ══════════════════════════════════════════════════════════
+       MUSIC PLAYER
+    ══════════════════════════════════════════════════════════ */
+      #music-btn {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        z-index: 999;
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(
+          135deg,
+          var(--gold) 0%,
+          var(--gold-light) 100%
+        );
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(184, 151, 58, 0.45);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      #music-btn:hover {
+        transform: scale(1.08);
+        box-shadow: 0 6px 28px rgba(184, 151, 58, 0.6);
+      }
+      #music-btn svg {
+        width: 20px;
+        height: 20px;
+        color: #2a1f0e;
+        transition: opacity 0.2s;
+      }
+      #music-btn .icon-pause {
+        display: none;
+      }
+      #music-btn.playing .icon-play {
+        display: none;
+      }
+      #music-btn.playing .icon-pause {
+        display: block;
+      }
+
+      .music-label {
+        position: fixed;
+        bottom: 90px;
+        right: 28px;
+        z-index: 999;
+        font-size: 9px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        transform: rotate(180deg);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+      }
+      #music-btn:hover ~ .music-label {
+        opacity: 1;
+      }
+
+      /* ══════════════════════════════════════════════════════════
+       NAV
+    ══════════════════════════════════════════════════════════ */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 20px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition:
+          background 0.5s ease,
+          backdrop-filter 0.5s ease,
+          padding 0.4s ease;
+      }
+      nav.scrolled {
+        background: rgba(253, 250, 245, 0.92);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        padding: 14px 32px;
+        border-bottom: 1px solid rgba(184, 151, 58, 0.12);
+      }
+      .nav-logo {
+        font-family: var(--serif);
+        font-size: 1.3rem;
+        font-style: italic;
+        color: var(--text);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+      nav.scrolled .nav-logo {
+        opacity: 1;
+      }
+      .nav-links {
+        display: none;
+      }
+      @media (min-width: 768px) {
+        .nav-links {
+          display: flex;
+          gap: 36px;
+          list-style: none;
+          font-size: 10px;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          color: var(--text-muted);
+        }
+        .nav-links a:hover {
+          color: var(--gold);
+        }
+      }
+
+      /* ══════════════════════════════════════════════════════════
+       RESPONSIVE TWEAKS
+    ══════════════════════════════════════════════════════════ */
+      @media (max-width: 599px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .timeline::before {
+          left: 16px;
+        }
+        .timeline-item {
+          flex-direction: row !important;
+          text-align: left !important;
+          padding-left: 44px;
+        }
+        .timeline-dot {
+          left: 16px;
+        }
+        .timeline-item:nth-child(odd) .timeline-content,
+        .timeline-item:nth-child(even) .timeline-content {
+          flex: 1;
+        }
+      }
+
+      /* ══════════════════════════════════════════════════════════
+       ANIMATED GOLD BORDER
+    ══════════════════════════════════════════════════════════ */
+      .gold-border-card {
+        border: 1px solid rgba(184, 151, 58, 0.25);
+        padding: 40px 32px;
+        border-radius: 2px;
+        position: relative;
+        background: var(--white);
+      }
+      .gold-border-card::before,
+      .gold-border-card::after {
+        content: "";
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        border-color: var(--gold);
+        border-style: solid;
+      }
+      .gold-border-card::before {
+        top: -1px;
+        left: -1px;
+        border-width: 1px 0 0 1px;
+      }
+      .gold-border-card::after {
+        bottom: -1px;
+        right: -1px;
+        border-width: 0 1px 1px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ─── NAV ────────────────────────────────────────────────── -->
+    <nav id="main-nav">
+      <span class="nav-logo">Sarah & James</span>
+      <ul class="nav-links">
+        <li><a href="#countdown">Date</a></li>
+        <li><a href="#venue">Venue</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#rsvp">RSVP</a></li>
+      </ul>
+    </nav>
+
+    <!-- ─── HERO ────────────────────────────────────────────────── -->
+    <section id="hero">
+      <div class="hero-inner">
+        <p class="hero-script">We joyfully invite you to celebrate</p>
+        <h1 class="hero-names">
+          <span>Sarah</span>
+          <span class="ampersand">&</span>
+          <span>James</span>
+        </h1>
+        <p class="hero-date">
+          The Fourteenth of September · Two Thousand & Twenty-Six
+        </p>
+        <div class="hero-line"></div>
+      </div>
+
+      <div class="scroll-hint">Scroll</div>
+
+      <div class="hero-photo-strip">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </section>
+
+    <!-- ─── COUNTDOWN ───────────────────────────────────────────── -->
+    <section id="countdown">
+      <div class="reveal">
+        <span class="ornament">◈</span>
+        <p class="section-label">The Big Day</p>
+        <h2 class="section-title">Counting Down</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <p class="wedding-date-display">
+          Sunday, 14 September 2026 · Florence, Italy
+        </p>
+      </div>
+      <div class="countdown-grid reveal reveal-delay-2">
+        <div class="count-block">
+          <span class="count-number" id="cd-days">00</span>
+          <span class="count-label">Days</span>
+        </div>
+        <span class="count-sep">·</span>
+        <div class="count-block">
+          <span class="count-number" id="cd-hours">00</span>
+          <span class="count-label">Hours</span>
+        </div>
+        <span class="count-sep">·</span>
+        <div class="count-block">
+          <span class="count-number" id="cd-minutes">00</span>
+          <span class="count-label">Minutes</span>
+        </div>
+        <span class="count-sep">·</span>
+        <div class="count-block">
+          <span class="count-number" id="cd-seconds">00</span>
+          <span class="count-label">Seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── VENUE ────────────────────────────────────────────────── -->
+    <section id="venue">
+      <div class="center reveal">
+        <span class="ornament">◈</span>
+        <p class="section-label">The Location</p>
+        <h2 class="section-title">Where to <em>Find Us</em></h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="venue-card">
+        <div class="reveal reveal-delay-1">
+          <p class="venue-name">Villa Bardini</p>
+          <p class="venue-address">
+            Costa San Giorgio, 2<br />50125 Firenze FI, Italy
+          </p>
+        </div>
+
+        <div class="map-frame reveal reveal-delay-2">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2881.447219437!2d11.2566!3d43.7635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132a5404b94a7c8d%3A0x858da25aa2c0c2b4!2sVilla%20Bardini!5e0!3m2!1sen!2sit!4v1700000000000"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Wedding venue map"
+          >
+          </iframe>
+        </div>
+
+        <div class="venue-details reveal reveal-delay-3">
+          <div class="venue-detail">
+            <p class="venue-detail-label">Date</p>
+            <p class="venue-detail-value">14 September 2026</p>
+          </div>
+          <div class="venue-detail">
+            <p class="venue-detail-label">Time</p>
+            <p class="venue-detail-value">4:00 PM</p>
+          </div>
+          <div class="venue-detail">
+            <p class="venue-detail-label">Dress Code</p>
+            <p class="venue-detail-value">Black Tie Optional</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SCHEDULE ─────────────────────────────────────────────── -->
+    <section id="schedule">
+      <div class="center reveal">
+        <span class="ornament">◈</span>
+        <p class="section-label">The Day</p>
+        <h2 class="section-title">Order of <em>Events</em></h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <p class="timeline-time">3:30 PM</p>
+            <p class="timeline-event">Guest Arrival</p>
+            <p class="timeline-desc">Welcome drinks in the garden loggia</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal reveal-delay-1">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <p class="timeline-time">4:00 PM</p>
+            <p class="timeline-event">Ceremony</p>
+            <p class="timeline-desc">
+              The exchange of vows in the Villa chapel
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal reveal-delay-2">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <p class="timeline-time">5:00 PM</p>
+            <p class="timeline-event">Cocktail Hour</p>
+            <p class="timeline-desc">Champagne & aperitivo on the terrace</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal reveal-delay-3">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <p class="timeline-time">7:00 PM</p>
+            <p class="timeline-event">Dinner</p>
+            <p class="timeline-desc">
+              Six-course Tuscan dinner in the grand hall
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal reveal-delay-4">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <p class="timeline-time">10:00 PM</p>
+            <p class="timeline-event">Dancing & Celebration</p>
+            <p class="timeline-desc">
+              Music, dancing, and fireworks at midnight
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── GALLERY ──────────────────────────────────────────────── -->
+    <section id="gallery">
+      <div class="center reveal">
+        <span class="ornament">◈</span>
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">A Glimpse of <em>Us</em></h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="gallery-grid reveal reveal-delay-1">
+        <div class="gallery-item tall ph-1">
+          <img src="Imgs/1.jfif" alt="Wedding photo 1" />
+        </div>
+        <div class="gallery-item ph-2">
+          <img src="Imgs/2.jfif" alt="Wedding photo 2" />
+        </div>
+        <div class="gallery-item ph-3">
+          <img src="Imgs/3.jfif" alt="Wedding photo 3" />
+        </div>
+        <div class="gallery-item ph-4">
+          <img src="Imgs/4.jfif" alt="Wedding photo 4" />
+        </div>
+        <div class="gallery-item ph-5">
+          <img src="Imgs/5.jfif" alt="Wedding photo 5" />
+        </div>
+        <div class="gallery-item ph-6">
+          <img src="Imgs/6.jfif" alt="Wedding photo 6" />
+        </div>
+        <div class="gallery-item wide ph-7">
+          <img src="Imgs/7.jfif" alt="Wedding photo 7" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── RSVP ─────────────────────────────────────────────────── -->
+    <section id="rsvp">
+      <div class="rsvp-inner">
+        <div class="reveal">
+          <span class="ornament" style="color: var(--gold-light)">◈</span>
+          <p class="section-label">Kindly Reply</p>
+          <h2 class="section-title">Will You <em>Join Us?</em></h2>
+          <div class="divider"></div>
+          <p class="rsvp-subtitle">Please let us know by August 1st, 2026</p>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+          <a
+            href="https://wa.me/39000000000?text=Hello%2C%20I%20would%20like%20to%20RSVP%20for%20the%20wedding%20of%20Sarah%20%26%20James."
+            target="_blank"
+            rel="noopener"
+            class="btn-whatsapp"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              />
+            </svg>
+            RSVP via WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FOOTER ───────────────────────────────────────────────── -->
+    <footer>
+      <p class="footer-names">Sarah & James</p>
+      <p>14 September 2026 · Florence, Italy</p>
+      <p style="margin-top: 8px">Made with love ♡</p>
+    </footer>
+
+    <!-- ─── MUSIC BUTTON ─────────────────────────────────────────── -->
+    <button id="music-btn" aria-label="Toggle music">
+      <!-- play icon -->
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+      <!-- pause icon -->
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+      </svg>
+    </button>
+    <span class="music-label">Music</span>
+
+    <!-- ─── AUDIO ─────────────────────────────────────────────────── -->
+    <!-- Replace src with your own audio file. Public domain options: freemusicarchive.org -->
+    <audio id="bg-audio" autoplay muted playsinline loop preload="none">
+      <source src="Sound/romantic.m4a" type="audio/mp4" />
+    </audio>
+
+    <script>
+      /* ══════════════════════════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════════════════════════ */
+      (function () {
+        const items = document.querySelectorAll(".reveal");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("visible");
+                observer.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+        );
+        items.forEach((el) => observer.observe(el));
+      })();
+
+      /* ══════════════════════════════════════════════════════════════
+   NAV SCROLL BEHAVIOUR
+══════════════════════════════════════════════════════════════ */
+      (function () {
+        const nav = document.getElementById("main-nav");
+        window.addEventListener(
+          "scroll",
+          () => {
+            nav.classList.toggle("scrolled", window.scrollY > 60);
+          },
+          { passive: true },
+        );
+      })();
+
+      /* ══════════════════════════════════════════════════════════════
+   COUNTDOWN TIMER
+══════════════════════════════════════════════════════════════ */
+      (function () {
+        // Set your wedding date/time here (ISO format, local time)
+        const WEDDING_DATE = new Date("2026-09-14T16:00:00");
+
+        const days = document.getElementById("cd-days");
+        const hours = document.getElementById("cd-hours");
+        const minutes = document.getElementById("cd-minutes");
+        const seconds = document.getElementById("cd-seconds");
+
+        function pad(n) {
+          return String(n).padStart(2, "0");
+        }
+
+        function update() {
+          const diff = WEDDING_DATE - Date.now();
+
+          if (diff <= 0) {
+            days.textContent =
+              hours.textContent =
+              minutes.textContent =
+              seconds.textContent =
+                "00";
+            return;
+          }
+
+          const d = Math.floor(diff / 86400000);
+          const h = Math.floor((diff % 86400000) / 3600000);
+          const m = Math.floor((diff % 3600000) / 60000);
+          const s = Math.floor((diff % 60000) / 1000);
+
+          days.textContent = pad(d);
+          hours.textContent = pad(h);
+          minutes.textContent = pad(m);
+          seconds.textContent = pad(s);
+        }
+
+        update();
+        setInterval(update, 1000);
+      })();
+
+      /* ══════════════════════════════════════════════════════════════
+   MUSIC TOGGLE
+══════════════════════════════════════════════════════════════ */
+      (function () {
+        const btn = document.getElementById("music-btn");
+        const audio = document.getElementById("bg-audio");
+        let started = false;
+
+        const updateButton = () => {
+          if (!audio.paused && !audio.muted) {
+            btn.classList.add("playing");
+          } else {
+            btn.classList.remove("playing");
+          }
+        };
+
+        const startAudio = () => {
+          if (!started) {
+            audio.volume = 0.35;
+            started = true;
+          }
+
+          audio
+            .play()
+            .then(() => updateButton())
+            .catch(() => {});
+        };
+
+        const enableSound = () => {
+          if (audio.muted) {
+            audio.muted = false;
+            audio.volume = 0.5;
+          }
+          if (audio.paused) {
+            startAudio();
+          } else {
+            updateButton();
+          }
+          window.removeEventListener("click", enableSound, true);
+          window.removeEventListener("keydown", enableSound, true);
+        };
+
+        window.addEventListener("load", startAudio);
+        window.addEventListener("click", enableSound, true);
+        window.addEventListener("keydown", enableSound, true);
+
+        btn.addEventListener("click", () => {
+          if (audio.paused) {
+            enableSound();
+          } else {
+            audio.pause();
+            btn.classList.remove("playing");
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
